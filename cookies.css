@@ -9,14 +9,17 @@
 	background-color: white;
 	transform: translateY(-50%) translateX(-50%);
 	margin: 0 auto;
-	box-shadow: 0 7px 9px 7px rgb(0 0 0 / 20%);
+	box-shadow: 0 7px 9px 7px rgba(0, 0, 0, 0.2);
 	overflow-y: auto;
 	max-height: 90%;
+	max-height: 90vh;
+	box-sizing: border-box;
 }
 @media (max-width: 1012px) { 
 	.ccprefs {
 		width: 90%;
 		max-height: 90%;
+		max-height: 90vh;
 		overflow: auto;
 	}
 }
@@ -51,20 +54,32 @@
 	line-height: 1.8rem;
 	font-weight: bold;
 	margin-bottom: 15px;
+	padding-right: 85px;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
 }
 
 .ccprefs-option {
 	margin-bottom: 30px;
 	position: relative;
 	display: flex;
+	align-items: flex-start;
 }
 
 .ccprefs-select {
 	flex: 0 0 30px;
 }
 
+.ccprefs-select input:focus {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
 .ccprefs-definition {
 	flex: 1;
+	min-width: 0;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
 }
 
 .ccprefs-definition p {
@@ -93,6 +108,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	flex-wrap: wrap;
 }
 @media (max-width: 767px) { 
 	.ccprefs-actions ul {
@@ -102,10 +118,12 @@
 
 .ccprefs-actions ul li {
 	flex: 0 0 49%;
+	min-width: 0;
 }
 @media (max-width: 767px) { 
 	.ccprefs-actions ul li {
 		width: 100%;
+		flex: 0 0 auto;
 		margin-bottom: 20px;
 	}
 	.ccprefs-actions ul li:last-child {
@@ -114,13 +132,21 @@
 }
 
 .ccprefs-button--accept a {
-	display: block;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
 	text-align: center;
 	background-color: #000; 
 	border: solid 1px #000;
 	color: white;
 	padding: 10px 15px;
 	text-decoration: none;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
 }
 
 .ccprefs-button--accept a:hover {
@@ -129,12 +155,20 @@
 }
 
 .ccprefs-button--confirm a {
-	display: block;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
 	text-align: center;
 	color: black;
 	border: solid 1px black;
 	padding: 10px 15px;
 	text-decoration: none;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
 }
 
 .ccprefs-button--confirm a:hover {
@@ -189,7 +223,10 @@
 	left: 0;
 	right: 0;
 	background-color: white;
-	box-shadow: 0 7px 9px 7px rgb(0 0 0 / 20%);
+	box-shadow: 0 7px 9px 7px rgba(0, 0, 0, 0.2);
+	max-height: 90%;
+	max-height: 90vh;
+	overflow-y: auto;
 }
 
 .ccbanner-wrapper {
@@ -206,6 +243,9 @@
 
 .ccbanner-content {
 	flex: 1;
+	min-width: 0;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
 }
 @media (max-width: 767px) { 
 	.ccbanner-content {
@@ -239,13 +279,16 @@
 }
 
 .ccbanner-actions {
-	flex: 0 0 350px;
+	flex: 0 1 350px;
+	min-width: 0;
 	display: flex;
+	align-items: center;
 	justify-content: flex-end;
 }
 @media (max-width: 767px) { 
 	.ccbanner-actions {
-		flex: 1;
+		flex: 0 1 auto;
+		width: 100%;
 	}
 }
 
@@ -255,10 +298,13 @@
 	list-style-type: none;
 	display: flex;
 	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
 }
 
 .ccbanner-actions ul li {
 	margin: 0 10px;
+	min-width: 0;
 }
 
 .ccbanner-actions ul li:first-child {
@@ -271,10 +317,19 @@
 
 .ccbanner-button--accept a,
 .ccbanner-button--reject a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	box-sizing: border-box;
+	max-width: 100%;
+	min-width: 0;
+	padding: 10px 15px;
 	text-decoration: none;
 	background-color: #000; 
 	color: white;
-	padding: 10px 15px;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
 }
 
 .ccbanner-button--accept a:hover,
@@ -291,6 +346,24 @@
 	border-bottom: solid 2px black;
 }
 
+@media (max-width: 767px) {
+	.ccbanner-actions ul {
+		justify-content: center;
+		margin-top: -8px;
+	}
+	.ccbanner-actions ul li {
+		margin-right: 5px;
+		margin-left: 5px;
+		margin-top: 8px;
+	}
+	.ccbanner-actions ul li:first-child {
+		margin-left: 5px;
+	}
+	.ccbanner-actions ul li:last-child {
+		margin-right: 5px;
+	}
+}
+
 
 /* Underlay */
 .ccunderlay {
@@ -304,7 +377,15 @@
 }
 
 .ccunderlay--frosted {
+	-webkit-backdrop-filter: blur(2px);
 	backdrop-filter: blur(2px);
+}
+
+.ccprefs a:focus,
+.ccbanner a:focus,
+.ccicon a:focus {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
 }
 
 
