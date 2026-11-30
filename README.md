@@ -7,7 +7,7 @@ You will need to grab the js and css files from this repo and include them in yo
 
 ### Option 1: Manual Installation
 
-Copy this js and css files from this repo and paste them into your project. They can then get minified and combined in your usual build process.
+Copy either the source files (`cookies.js` and `cookies.css`) or the pre-generated minified files (`cookies.min.js` and `cookies.min.css`) from this repo into your project.
 
 ### Option 2: CDN
 
@@ -22,6 +22,8 @@ Include the JS and CSS from a CDN. The two files you will need are as follows:
 ```
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Chameleon-Studios/Cookie-Banner@latest/cookies.min.css" />
 ```
+
+Version-pinned CDN URLs are recommended for predictable deployments. Existing `@latest` URLs remain supported, but the assets they serve are subject to CDN caching.
 
 Once the files are included in your project you can initialise the plugin:
 
@@ -198,4 +200,26 @@ First, you can add the option in the JavaScript initialisation script. This will
 
 Alternatively, you can add your own link or icon to the interface. By just including the following CSS class to the element it will add a click listener to return the cookie banner. You can also add this link in via a WordPress menu and then add the following class to the ```<li>``` element (in WP there is no way to add the class to the <a> in a menu.
 ```.ccprefs-trigger```
+
+## Build and release
+
+The checked-in `cookies.min.js` and `cookies.min.css` production assets are generated from `cookies.js` and `cookies.css` using the exact development dependency versions in `package.json` and `package-lock.json`.
+
+To build locally:
+
+```sh
+npm ci
+npm run build
+```
+
+For each release:
+
+1. Update the library version in the source.
+2. Run `npm ci` followed by `npm run build`.
+3. Review and commit the source files and generated minified assets together.
+4. Create and push the release tag.
+5. Purge the relevant jsDelivr URLs for the pinned release assets and any `@latest` URLs in use.
+6. Download the production assets from jsDelivr and verify their SHA-256 checksums match the local generated files (for example, with `sha256sum`).
+
+Use version-pinned CDN URLs for predictable deployments. Existing `@latest` URLs remain supported, but can continue serving cached assets until the CDN cache is refreshed. Do not rely on jsDelivr to minify source files dynamically.
 

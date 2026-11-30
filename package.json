@@ -1,0 +1,11 @@
+{
+  "name": "chameleon-cookie-banner-build",
+  "private": true,
+  "scripts": {
+    "build": "terser cookies.js --compress --mangle --output cookies.min.js && cleancss --output cookies.min.css cookies.css"
+  },
+  "devDependencies": {
+    "clean-css-cli": "5.6.3",
+    "terser": "5.51.4"
+  }
+}
